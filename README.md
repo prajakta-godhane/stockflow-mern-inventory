@@ -58,4 +58,4 @@ This is a local, single-workspace assessment application. Movement history is em
 
 ## CodeZero experience
 
-CodeZero was used for architecture and stock withdrawal analysis. Both responses reported limited source access. The withdrawal suggestion was independently checked against the implementation and MongoDB tests. [CodeZero activity notes](docs/codezero-activities.md) distinguish observed usage from follow-up activities still to complete.
+CodeZero was used for four activities covering architecture, stock withdrawals, INR formatting and workflow tests. Its responses reported limited source access. The suggestions were checked against the implementation and tests. [CodeZero activity notes](docs/codezero-activities.md) distinguish observed usage from follow-up activities still to complete.

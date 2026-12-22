@@ -20,14 +20,22 @@
 
 **Outcome:** The suggested behavior was already implemented and verified. No code change was made.
 
-## 3. INR display — pending
+## 3. INR display
 
-**Suggested prompt:** Explain how StockFlow stores and displays Indian rupees. Suggest one display improvement. Do not edit files.
+**Prompt:** Explain how StockFlow stores and displays Indian rupees. Suggest one display improvement. Do not edit files.
 
-**Verification plan:** Compare the response with the INR formatter and CSV labels in `client/src/main.jsx`. Record the actual suggestion and outcome after using CodeZero.
+**How it helped:** CodeZero suggested a consistent `Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" })` formatter for Indian digit grouping and the rupee symbol. It could not inspect source contents.
 
-## 4. Workflow tests — pending
+**Independent verification:** In `client/src/main.jsx`, the shared money formatter already uses those options and divides stored minor units by 100. Product prices and the dashboard total use it. The form converts rupees to integer paise on submission. The legacy `unitCostCents` field in the model and API represents paise. CSV uses decimal values with an INR column heading.
 
-**Suggested prompt:** Suggest an additional product workflow test for StockFlow. Explain the expected result. Do not edit files.
+**Outcome:** The suggested formatting was already present for displayed monetary values. No code change was needed. Movement history currently has no price column.
 
-**Verification plan:** Compare the suggestion with `server/test/workflows.test.js`, run any accepted test and record the outcome.
+## 4. Workflow test
+
+**Prompt:** Suggest an additional product workflow test for StockFlow. Explain the expected result. Do not edit files.
+
+**How it helped:** CodeZero suggested testing a withdrawal of six units from a product with five. It expected a client error, unchanged quantity and no successful withdrawal in history. It could not inspect existing tests.
+
+**Independent verification:** `server/test/workflows.test.js` already rejects an excessive withdrawal with HTTP 409 and checks the subsequent quantity and history count. `server/test/mongo.test.js` also tests concurrent withdrawals against MongoDB. The four-test suite passed with the temporary MongoDB instance.
+
+**Outcome:** The existing tests cover the core behavior. A separate test asserting unchanged quantity and history immediately after a rejected withdrawal could make the intent clearer. This remains a suggested follow-up.
