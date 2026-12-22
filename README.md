@@ -39,6 +39,8 @@ Open http://127.0.0.1:5173. The API runs at http://127.0.0.1:5000. If using an e
 
 ## Short demonstration
 
+[Watch the captioned video demo](docs/stockflow-demo.mp4)
+
 ![Illustrated StockFlow workflow](docs/demo.svg)
 
 Follow the [five-step walkthrough](docs/demo.md) to see product creation, a stock withdrawal and the resulting reorder alert. It uses sample data and works locally without a hosted deployment.
