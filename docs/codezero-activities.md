@@ -1,27 +1,33 @@
 # CodeZero development activities
 
-## 1. Architecture explanation — attempted
+## 1. Architecture explanation
 
 **Prompt:** Explain the StockFlow application architecture and how React, Express, Node.js and MongoDB work together. Do not modify any files.
 
 **How it helped:** CodeZero described the general request flow and identified that it could not locate StockFlow in its organization index or the available scratch directory.
 
-**Independent verification:** The actual project has a React client in `client/src/main.jsx`, Express routes in `server/src/app.js`, a Node entry point in `server/src/index.js` and Mongoose models in `server/src/models.js`. The general explanation matches these layers, but CodeZero did not inspect those files.
+**Independent verification:** The React client is in `client/src/main.jsx`, Express routes are in `server/src/app.js`, the Node entry point is in `server/src/index.js` and Mongoose models are in `server/src/models.js`. The general explanation matches these layers, but CodeZero did not inspect the source.
 
-**Outcome:** The architecture was checked against the source. Project-specific analysis remains to be repeated after connecting the repository.
+**Outcome:** The architecture was checked against the implementation. No code change was needed. Project-specific analysis remains limited by the missing source context.
 
-## Follow-up activities to complete
+## 2. Stock withdrawal behavior
 
-The following are prompts, with outcomes pending actual CodeZero responses.
+**Prompt:** Trace how StockFlow handles stock withdrawals. Suggest one improvement and explain the relevant files. Do not edit files.
 
-### 2. Stock movement behavior
+**How it helped:** CodeZero identified the likely files and suggested an atomic stock deduction to prevent concurrent withdrawals from taking inventory below zero. Its response reported access to the file index only and could not verify source contents.
 
-Ask CodeZero to trace a withdrawal through the form, API and MongoDB update. Independently compare the explanation with `server/src/repository.js` and run the stock movement tests. Record the suggestion and outcome.
+**Independent verification:** The movement route in `server/src/app.js` validates the request and calls the repository. In `server/src/repository.js`, an outgoing movement already filters for quantity at least equal to the withdrawal and applies the decrement and history entry in one MongoDB update. The MongoDB integration test was rerun against a temporary instance. Two simultaneous withdrawals of seven from ten yielded one success and one conflict, leaving three units. All four tests passed.
 
-### 3. INR display
+**Outcome:** The suggested behavior was already implemented and verified. No code change was made.
 
-Ask CodeZero to explain the INR formatting and suggest a display improvement. Check the formatter and CSV labels in `client/src/main.jsx`. Record what was accepted or declined and why.
+## 3. INR display — pending
 
-### 4. Workflow tests
+**Suggested prompt:** Explain how StockFlow stores and displays Indian rupees. Suggest one display improvement. Do not edit files.
 
-Ask CodeZero to suggest an additional product workflow test. Inspect the suggestion against `server/test/workflows.test.js`, run the relevant tests and record the result.
+**Verification plan:** Compare the response with the INR formatter and CSV labels in `client/src/main.jsx`. Record the actual suggestion and outcome after using CodeZero.
+
+## 4. Workflow tests — pending
+
+**Suggested prompt:** Suggest an additional product workflow test for StockFlow. Explain the expected result. Do not edit files.
+
+**Verification plan:** Compare the suggestion with `server/test/workflows.test.js`, run any accepted test and record the outcome.

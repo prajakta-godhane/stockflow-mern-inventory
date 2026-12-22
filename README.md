@@ -58,4 +58,4 @@ This is a local, single-workspace assessment application. Movement history is em
 
 ## CodeZero experience
 
-CodeZero was installed in VS Code and used for an architecture explanation. The response reported that no repository was indexed, so it described the general MERN request flow. [CodeZero activity notes](docs/codezero-activities.md) distinguish observed usage from follow-up activities still to complete.
+CodeZero was used for architecture and stock withdrawal analysis. Both responses reported limited source access. The withdrawal suggestion was independently checked against the implementation and MongoDB tests. [CodeZero activity notes](docs/codezero-activities.md) distinguish observed usage from follow-up activities still to complete.
